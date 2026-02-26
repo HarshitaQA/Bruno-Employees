@@ -1,0 +1,4 @@
+name: Employees
+variables:
+  - name: employeeId
+    value: "10"

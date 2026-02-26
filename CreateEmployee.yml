@@ -1,0 +1,48 @@
+info:
+  name: CreateEmployee
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: https://dummy.restapiexample.com/api/v1/create
+  body:
+    type: json
+    data: |
+      {
+        "name":"test",
+       "salary":"123",
+       "age":"23"
+
+      }
+  auth: inherit
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "200"
+    - expression: res.body.status
+      operator: eq
+      value: success
+    - expression: res.body.data.name
+      operator: eq
+      value: test
+    - expression: res.body.data.salary
+      operator: eq
+      value: '"123"'
+    - expression: res.body.data.age
+      operator: eq
+      value: '"23"'
+    - expression: res.body.data.id
+      operator: gt
+      value: "0"
+    - expression: res.body.message
+      operator: eq
+      value: Successfully! Record has been added.
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

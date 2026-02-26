@@ -1,0 +1,22 @@
+info:
+  name: UpdateEmployee
+  type: http
+  seq: 4
+
+http:
+  method: PUT
+  url: https://dummy.restapiexample.com/api/v1/update/{id}?id
+  params:
+    - name: id
+      value: ""
+      type: query
+  body:
+    type: json
+    data: '  {"name":"test","salary":"123","age":"23"}'
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

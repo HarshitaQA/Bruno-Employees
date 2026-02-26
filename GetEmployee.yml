@@ -1,0 +1,31 @@
+info:
+  name: GetEmployee
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: https://dummy.restapiexample.com/api/v1/employees
+  auth: inherit
+
+runtime:
+  variables:
+    - name: ""
+      value: ""
+      disabled: true
+  scripts:
+    - type: after-response
+      code: |-
+        test("res status is equal to 200", function(){
+          expect(res.status).to.eql(200)
+        })
+
+        test("res status is successs", function(){
+          expect(res.body.status).to.eql("success")
+        })
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
